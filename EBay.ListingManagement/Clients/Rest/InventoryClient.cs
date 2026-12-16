@@ -59,7 +59,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Bulk_create_or_replace_inventory_item.PostAsync(body, cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -77,7 +77,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Bulk_get_inventory_item.PostAsync(body, cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -98,7 +98,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Bulk_update_price_quantity.PostAsync(body, cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -116,7 +116,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Inventory_item[sku].GetAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -146,7 +146,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Inventory_item[sku].PutAsync(body, cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -166,7 +166,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Inventory_item[sku].DeleteAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -193,7 +193,7 @@ public sealed class InventoryClient
             {
                 cfg.QueryParameters.Offset = offset;
             }
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -209,7 +209,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Inventory_item[sku].Product_compatibility.GetAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -227,7 +227,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Inventory_item[sku].Product_compatibility.PutAsync(body, cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -243,7 +243,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Inventory_item[sku].Product_compatibility.DeleteAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -259,7 +259,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Inventory_item_group[inventoryItemGroupKey].GetAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -286,7 +286,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Inventory_item_group[inventoryItemGroupKey].PutAsync(body, cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -302,7 +302,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Inventory_item_group[inventoryItemGroupKey].DeleteAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -338,7 +338,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Bulk_migrate_listing.PostAsync(body, cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -357,7 +357,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Listing[listingId].Sku[sku].Locations.GetAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -382,7 +382,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Listing[listingId].Sku[sku].Locations.PutAsync(body, cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -401,7 +401,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Listing[listingId].Sku[sku].Locations.DeleteAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -428,7 +428,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Bulk_create_offer.PostAsync(body, cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -447,7 +447,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Bulk_publish_offer.PostAsync(body, cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -487,7 +487,7 @@ public sealed class InventoryClient
             {
                 cfg.QueryParameters.Offset = offset;
             }
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -514,7 +514,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Offer.PostAsync(body, cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -531,7 +531,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Offer[offerId].GetAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -560,7 +560,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Offer[offerId].PutAsync(body, cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -576,7 +576,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Offer[offerId].DeleteAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -594,7 +594,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Offer.Get_listing_fees.PostAsync(body, cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -613,7 +613,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Offer[offerId].Publish.PostAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -633,7 +633,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Offer.Publish_by_inventory_item_group.PostAsync(body, cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -650,7 +650,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Offer[offerId].Withdraw.PostAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -666,7 +666,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Offer.Withdraw_by_inventory_item_group.PostAsync(body, cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -683,7 +683,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Location[merchantLocationKey].GetAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -707,7 +707,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Location[merchantLocationKey].PostAsync(body, cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -725,7 +725,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Location[merchantLocationKey].DeleteAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -742,7 +742,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Location[merchantLocationKey].Disable.PostAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -759,7 +759,7 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Location[merchantLocationKey].Enable.PostAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -786,7 +786,7 @@ public sealed class InventoryClient
             {
                 cfg.QueryParameters.Offset = offset;
             }
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -808,6 +808,6 @@ public sealed class InventoryClient
             accessToken,
             () => _kiota.Location[merchantLocationKey].Update_location_details.PostAsync(body, cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 }

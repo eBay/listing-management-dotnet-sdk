@@ -47,7 +47,7 @@ public sealed class StoresClient
             accessToken,
             () => _kiota.Store.Categories.GetAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -65,7 +65,7 @@ public sealed class StoresClient
             accessToken,
             () => _kiota.Store.Categories.PostAsync(body, cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -82,7 +82,7 @@ public sealed class StoresClient
             accessToken,
             () => _kiota.Store.Categories[categoryId].PutAsync(body, cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -100,7 +100,7 @@ public sealed class StoresClient
             accessToken,
             () => _kiota.Store.Categories[categoryId].DeleteAsync(body, cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -115,7 +115,7 @@ public sealed class StoresClient
             accessToken,
             () => _kiota.Store.GetAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -131,7 +131,7 @@ public sealed class StoresClient
             accessToken,
             () => _kiota.Store.Tasks[taskId].GetAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -146,7 +146,7 @@ public sealed class StoresClient
             accessToken,
             () => _kiota.Store.Tasks.GetAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -163,6 +163,6 @@ public sealed class StoresClient
             accessToken,
             () => _kiota.Store.Categories.Move_category.PostAsync(body, cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 }

@@ -79,7 +79,7 @@ public sealed class FeedClient
             {
                 cfg.QueryParameters.ScheduleId = scheduleId;
             }
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -101,7 +101,7 @@ public sealed class FeedClient
             accessToken,
             () => _kiota.Order_task.PostAsync(body, cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -118,7 +118,7 @@ public sealed class FeedClient
             accessToken,
             () => _kiota.Order_task[taskId].GetAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -160,7 +160,7 @@ public sealed class FeedClient
             {
                 cfg.QueryParameters.Offset = offset;
             }
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -180,7 +180,7 @@ public sealed class FeedClient
             accessToken,
             () => _kiota.Inventory_task.PostAsync(body, cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -196,7 +196,7 @@ public sealed class FeedClient
             accessToken,
             () => _kiota.Inventory_task[taskId].GetAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -223,7 +223,7 @@ public sealed class FeedClient
             {
                 cfg.QueryParameters.Offset = offset;
             }
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -243,7 +243,7 @@ public sealed class FeedClient
             accessToken,
             () => _kiota.Schedule.PostAsync(body, cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -259,7 +259,7 @@ public sealed class FeedClient
             accessToken,
             () => _kiota.Schedule[scheduleId].GetAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -277,7 +277,7 @@ public sealed class FeedClient
             accessToken,
             () => _kiota.Schedule[scheduleId].PutAsync(body, cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -293,7 +293,7 @@ public sealed class FeedClient
             accessToken,
             () => _kiota.Schedule[scheduleId].DeleteAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -309,7 +309,7 @@ public sealed class FeedClient
             accessToken,
             () => _kiota.Schedule[scheduleId].Download_result_file.GetAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -325,7 +325,7 @@ public sealed class FeedClient
             accessToken,
             () => _kiota.Schedule_template[scheduleTemplateId].GetAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -352,7 +352,7 @@ public sealed class FeedClient
             {
                 cfg.QueryParameters.Offset = offset;
             }
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -399,7 +399,7 @@ public sealed class FeedClient
             {
                 cfg.QueryParameters.ScheduleId = scheduleId;
             }
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -430,7 +430,7 @@ public sealed class FeedClient
             {
                 cfg.Headers.TryAdd("Accept-Language", acceptLanguage);
             }
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -447,7 +447,7 @@ public sealed class FeedClient
             accessToken,
             () => _kiota.Task[taskId].Download_input_file.GetAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -465,7 +465,7 @@ public sealed class FeedClient
             accessToken,
             () => _kiota.Task[taskId].Download_result_file.GetAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -482,7 +482,7 @@ public sealed class FeedClient
             accessToken,
             () => _kiota.Task[taskId].GetAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -513,7 +513,7 @@ public sealed class FeedClient
             () =>
             {
                 var requestInfo = _kiota.Task[taskId].Upload_file.ToPostRequestInformation(RestInvocation.CreateMultipartPlaceholder());
-                RestInvocation.ApplyHeaders(requestInfo.Headers, _config, requestOptions);
+                RestInvocation.ApplyHeaders(requestInfo, _config, requestOptions);
                 return RestInvocation.SendMultipartFileAsync(
                     _adapter,
                     requestInfo,
@@ -558,7 +558,7 @@ public sealed class FeedClient
             {
                 cfg.QueryParameters.Offset = offset;
             }
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -578,7 +578,7 @@ public sealed class FeedClient
             () => _kiota.Customer_service_metric_task.PostAsync(body, cfg =>
         {
             cfg.Headers.TryAdd("Accept-Language", acceptLanguage);
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -594,6 +594,6 @@ public sealed class FeedClient
             accessToken,
             () => _kiota.Customer_service_metric_task[taskId].GetAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 }
