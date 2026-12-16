@@ -1,5 +1,11 @@
 # ChangeLog
 
+## 0.7.2 (12/16/2026)
+
+### Fixed
+
+- GraphQL `Decimal` inputs, such as prices, costs and tax percentages in `CreateListingAsync`, `UpdateListingAsync`, `RelistListingAsync`, `BulkUpdateInventoryAsync` and `CreateSecondChanceListingAsync`, and the price range filter of `SellerListingsAsync`, are now sent as JSON strings, such as `"25.00"`, as the GraphQL `Decimal` type specifies. They were sent as JSON numbers. Property types are unchanged (`decimal`).
+
 ## 0.7.1 (12/11/2026)
 
 ### Security
