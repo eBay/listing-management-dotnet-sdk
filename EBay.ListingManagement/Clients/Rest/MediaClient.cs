@@ -61,7 +61,7 @@ public sealed class MediaClient
             () =>
             {
                 var requestInfo = _kiota.Image.Create_image_from_file.ToPostRequestInformation(RestInvocation.CreateMultipartPlaceholder());
-                RestInvocation.ApplyHeaders(requestInfo.Headers, _config, requestOptions);
+                RestInvocation.ApplyHeaders(requestInfo, _config, requestOptions);
                 return RestInvocation.SendMultipartFileAsync(
                     _adapter,
                     requestInfo,
@@ -92,7 +92,7 @@ public sealed class MediaClient
             accessToken,
             () => _kiota.Image.Create_image_from_url.PostAsync(body, cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -109,7 +109,7 @@ public sealed class MediaClient
             accessToken,
             () => _kiota.Image[imageId].GetAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -129,7 +129,7 @@ public sealed class MediaClient
             accessToken,
             () => _kiota.Video.PostAsync(body, cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -152,7 +152,7 @@ public sealed class MediaClient
             accessToken,
             () => _kiota.Video[videoId].GetAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -184,7 +184,7 @@ public sealed class MediaClient
             {
                 cfg.Headers.TryAdd("Content-Range", contentRange);
             }
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -204,7 +204,7 @@ public sealed class MediaClient
             accessToken,
             () => _kiota.Document.PostAsync(body, cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -224,7 +224,7 @@ public sealed class MediaClient
             accessToken,
             () => _kiota.Document.Create_document_from_url.PostAsync(body, cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -242,7 +242,7 @@ public sealed class MediaClient
             accessToken,
             () => _kiota.Document[documentId].GetAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -270,7 +270,7 @@ public sealed class MediaClient
             () =>
             {
                 var requestInfo = _kiota.Document[documentId].Upload.ToPostRequestInformation();
-                RestInvocation.ApplyHeaders(requestInfo.Headers, _config, requestOptions);
+                RestInvocation.ApplyHeaders(requestInfo, _config, requestOptions);
                 return RestInvocation.SendMultipartFileAsync(
                     _adapter,
                     requestInfo,
@@ -299,7 +299,7 @@ public sealed class MediaClient
             accessToken,
             () => _kiota.Post_order.Document[documentId].GetAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -318,7 +318,7 @@ public sealed class MediaClient
             accessToken,
             () => _kiota.Post_order.Document[documentId].DeleteAsync(cfg =>
         {
-            RestInvocation.ApplyHeaders(cfg.Headers, _config, requestOptions);
+            RestInvocation.ApplyHeaders(cfg, _config, requestOptions);
         }, ct));
 
     /// <summary>
@@ -351,7 +351,7 @@ public sealed class MediaClient
             () =>
             {
                 var requestInfo = _kiota.Post_order.Document.ToPostRequestInformation();
-                RestInvocation.ApplyHeaders(requestInfo.Headers, _config, requestOptions);
+                RestInvocation.ApplyHeaders(requestInfo, _config, requestOptions);
                 return RestInvocation.SendMultipartFileAsync(
                     _adapter,
                     requestInfo,
