@@ -17,7 +17,7 @@ using System.Runtime.Serialization;
 using System;
 namespace EBay.ListingManagement.Generated.Inventory.Models
 {
-    /// <summary>This enumeration value is the unique identifier of the eBay marketplace for which the offer will be made available. This enumeration value should be the same for all offers since the &lt;strong&gt;bulkCreateOffer&lt;/strong&gt; method can only be used to create offers for one eBay marketplace at a time.</summary>
+    /// <summary>This is the unique identifier of the eBay Marketplace where the listing resides. The value fo the eBay US site will be &lt;code&gt;EBAY_US&lt;/code&gt;.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum MarketplaceEnum
     {
