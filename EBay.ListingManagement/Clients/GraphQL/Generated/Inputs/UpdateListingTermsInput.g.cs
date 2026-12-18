@@ -241,7 +241,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
         }
 
         /// <summary>
-        /// This object is used to modify payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information. This object also has a **businessPolicyId** field that is used to associate a payment business policy with the listing, and that must be used instead of the other fields in this object if the seller's account is opted into business policies. This object is optional for sellers not opted into business policies.
+        /// This object is used to modify payment terms and information for the listing, including offline payment methods and motor vehicle deposit information. This object also has a **businessPolicyId** field that is used to associate a payment business policy with the listing, and that must be used instead of the other fields in this object if the seller's account is opted into business policies. This object is optional for sellers not opted into business policies.
         /// </summary>
         public UpdateListingPaymentTermsInput? PaymentTerms
         {

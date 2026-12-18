@@ -33,7 +33,7 @@ namespace EBay.ListingManagement.Generated.Stores.Store.Tasks
     public partial class TasksRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the EBay.ListingManagement.Generated.Stores.store.tasks.item collection</summary>
-        /// <param name="position">The unique identifier of an eBay Store async task. A taskId value is returned in the response of a successful other calls. (e.g.addStoreCategory, moveStoreCategory, deleteStoreCategory).</param>
+        /// <param name="position">The unique identifier of an eBay Store async task. A &lt;b&gt;taskId&lt;/b&gt; value is returned in the response of a successful asynch request such as &lt;b&gt;addStoreCategory&lt;/b&gt;, &lt;b&gt;moveStoreCategory&lt;/b&gt;, or &lt;b&gt;deleteStoreCategory&lt;/b&gt;.</param>
         /// <returns>A <see cref="global::EBay.ListingManagement.Generated.Stores.Store.Tasks.Item.WithTask_ItemRequestBuilder"/></returns>
         public global::EBay.ListingManagement.Generated.Stores.Store.Tasks.Item.WithTask_ItemRequestBuilder this[string position]
         {
@@ -61,7 +61,7 @@ namespace EBay.ListingManagement.Generated.Stores.Store.Tasks
         {
         }
         /// <summary>
-        /// This method retrieves the status of all async store tasks for a store. Every task is set as FAILED or COMPLETED once it&apos;s execution time reaches 24 hours.
+        /// This method retrieves the status of all recent async store operation tasks for an eBay store. Every task goes to either the &lt;code&gt;FAILED&lt;/code&gt; or &lt;code&gt;COMPLETED&lt;/code&gt; state within 24 hours after the task is submitted.
         /// </summary>
         /// <returns>A <see cref="global::EBay.ListingManagement.Generated.Stores.Models.GetStoreTasksResponseType"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -86,7 +86,7 @@ namespace EBay.ListingManagement.Generated.Stores.Store.Tasks
             return await RequestAdapter.SendAsync<global::EBay.ListingManagement.Generated.Stores.Models.GetStoreTasksResponseType>(requestInfo, global::EBay.ListingManagement.Generated.Stores.Models.GetStoreTasksResponseType.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// This method retrieves the status of all async store tasks for a store. Every task is set as FAILED or COMPLETED once it&apos;s execution time reaches 24 hours.
+        /// This method retrieves the status of all recent async store operation tasks for an eBay store. Every task goes to either the &lt;code&gt;FAILED&lt;/code&gt; or &lt;code&gt;COMPLETED&lt;/code&gt; state within 24 hours after the task is submitted.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

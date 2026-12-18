@@ -22,7 +22,7 @@ using System;
 namespace EBay.ListingManagement.Generated.Stores.Models
 {
     /// <summary>
-    /// The base request type of the &lt;b&gt;renameStoreCategory&lt;/b&gt; method. It is used to rename a customized eBay Store category.
+    /// The base request type of the &lt;b&gt;renameStoreCategory&lt;/b&gt; method. It is used to rename a custom eBay Store category.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class RenameStoreCategoryRequestType : IAdditionalDataHolder, IParsable

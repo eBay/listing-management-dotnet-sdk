@@ -17,7 +17,7 @@ using System.Runtime.Serialization;
 using System;
 namespace EBay.ListingManagement.Generated.Stores.Models
 {
-    /// <summary>The enumeration value indicates the status of processing for the eBay Store Async Task.It follows the Asynchronous Request Pattern in eBay REST Documentation. More detail please see : </summary>
+    /// <summary>The enumeration value here indicates the processing status of the task. See the &lt;b&gt;StoreTaskStatusEnum&lt;/b&gt; type for more information on applicable status values.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum StoreTaskStatusEnum
     {

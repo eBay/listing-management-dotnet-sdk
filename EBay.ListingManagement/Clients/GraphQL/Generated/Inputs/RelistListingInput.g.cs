@@ -27,6 +27,8 @@ namespace EBay.ListingManagement.Generated.GraphQL
     {
         private string? _value_idempotencyKey;
         private bool _set_idempotencyKey;
+        private bool? _value_inventoryTrackingBySku;
+        private bool _set_inventoryTrackingBySku;
         private ListingIdentifierInput _value_listingIdentifier = default!;
         private bool _set_listingIdentifier;
         private RelistListingItemsInput? _value_listingItems;
@@ -54,6 +56,22 @@ namespace EBay.ListingManagement.Generated.GraphQL
             {
                 _set_idempotencyKey = true;
                 _value_idempotencyKey = value;
+            }
+        }
+
+        /// <summary>
+        /// This boolean indicates whether the listing is tracked by SKU.
+        /// - If `true`, the SKU is used for inventory tracking and can be used in place of the eBay Item ID in other API calls that support SKU as an input field. The SKU must be unique across active listings and cannot be reused until the existing listing has ended.
+        /// - If `false`, the listing is tracked by eBay Item ID, even when a SKU is provided. This allows the same SKU to be used for multiple listings.
+        /// - If omitted, the inventory tracking setting from the ended listing is preserved.
+        /// </summary>
+        public bool? InventoryTrackingBySku
+        {
+            get => _value_inventoryTrackingBySku;
+            set
+            {
+                _set_inventoryTrackingBySku = true;
+                _value_inventoryTrackingBySku = value;
             }
         }
 
@@ -181,6 +199,19 @@ namespace EBay.ListingManagement.Generated.GraphQL
                 }
             }
 
+            if (_set_inventoryTrackingBySku)
+            {
+                writer.WritePropertyName("inventoryTrackingBySku");
+                if (!_value_inventoryTrackingBySku.HasValue)
+                {
+                    writer.WriteNullValue();
+                }
+                else
+                {
+                    GraphQLJson.WriteBoolean(writer, _value_inventoryTrackingBySku.Value);
+                }
+            }
+
             if (_set_listingIdentifier)
             {
                 writer.WritePropertyName("listingIdentifier");
@@ -302,6 +333,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
             }
 
             return global::System.Object.Equals(IdempotencyKey, other.IdempotencyKey)
+                && global::System.Object.Equals(InventoryTrackingBySku, other.InventoryTrackingBySku)
                 && global::System.Object.Equals(ListingIdentifier, other.ListingIdentifier)
                 && global::System.Object.Equals(ListingItems, other.ListingItems)
                 && global::System.Object.Equals(ListingTerms, other.ListingTerms)
@@ -339,6 +371,10 @@ namespace EBay.ListingManagement.Generated.GraphQL
                 if (IdempotencyKey is not null)
                 {
                     hash ^= 397 * IdempotencyKey.GetHashCode();
+                }
+                if (InventoryTrackingBySku is not null)
+                {
+                    hash ^= 397 * InventoryTrackingBySku.GetHashCode();
                 }
                 if (ListingIdentifier is not null)
                 {

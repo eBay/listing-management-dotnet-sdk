@@ -22,14 +22,14 @@ using System;
 namespace EBay.ListingManagement.Generated.Stores.Models
 {
     /// <summary>
-    /// This type is used to provide details about the status of the Store Task.
+    /// This type is used to provide details about the status of the store Task.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class StoreTaskType : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The unique identifier of an eBay Store async task.</summary>
+        /// <summary>The unique identifier of an eBay store task.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
@@ -37,7 +37,7 @@ namespace EBay.ListingManagement.Generated.Stores.Models
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>The value indicates the status description of the async task, especially in case of failures (reason of failure).It follows the Asynchronous Request Pattern in eBay REST Documentation. More detail please see : https://pages.github.corp.ebay.com/vat/ebay-rest-standards/docs/UniformInterface/ResourceManipulation/AsyncRequestPattern</summary>
+        /// <summary>This field provides a textual description on the status of the store task, and could help the user troubleshoot any issue that may have occurred when eBay was processing the store task.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Message { get; set; }
@@ -45,7 +45,7 @@ namespace EBay.ListingManagement.Generated.Stores.Models
 #else
         public string Message { get; set; }
 #endif
-        /// <summary>The enumeration value indicates the status of processing for the eBay Store Async Task.It follows the Asynchronous Request Pattern in eBay REST Documentation. More detail please see : </summary>
+        /// <summary>The enumeration value here indicates the processing status of the task. See the &lt;b&gt;StoreTaskStatusEnum&lt;/b&gt; type for more information on applicable status values.</summary>
         public global::EBay.ListingManagement.Generated.Stores.Models.StoreTaskStatusEnum? Status { get; set; }
         /// <summary>The enumeration value indicates the task type.</summary>
         public global::EBay.ListingManagement.Generated.Stores.Models.StoreTaskTypeEnum? Type { get; set; }

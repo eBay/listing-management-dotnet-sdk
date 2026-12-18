@@ -706,7 +706,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
     }
 
     /// <summary>
-    /// This union type is used by the **PaymentTerms** and **BusinessPolicy** type to display payment terms for a listing, including immediate payment requirement, accepted offline payment methods, and motor vehicle deposit details.
+    /// This union type is used by the **PaymentTerms** and **BusinessPolicy** type to display payment terms for a listing, including accepted offline payment methods and motor vehicle deposit details.
     /// </summary>
     public partial interface ICreateSecondChanceListing_CreateSecondChanceListing_Listing_ListingTerms_PaymentTerms
     {
@@ -726,9 +726,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
     public partial interface ICreateSecondChanceListing_CreateSecondChanceListing_Listing_ListingTerms_PaymentTerms_PaymentTerms : ICreateSecondChanceListing_CreateSecondChanceListing_Listing_ListingTerms_PaymentTerms
     {
         /// <summary>
-        /// This field is set to `true` if the seller requires immediate payment for fixed price listings and auction listings where the 'Buy it Now' option is used.
-        ///
-        /// **Default**: false
+        /// **Deprecated**: Immediate payment is no longer a seller setting, but is determined by eBay based on listing type and purchase scenario. The value in this field should not be considered and is subject to removal at a later date.
         /// </summary>
         public bool? ImmediatePay { get; }
     }
@@ -810,7 +808,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
         /// </summary>
         public ICreateSecondChanceListing_CreateSecondChanceListing_Listing_ListingTerms_FulfillmentTerms? FulfillmentTerms { get; }
         /// <summary>
-        /// This object provides various payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information.
+        /// This object provides various payment terms and information for the listing, including offline payment methods and motor vehicle deposit information.
         /// </summary>
         public ICreateSecondChanceListing_CreateSecondChanceListing_Listing_ListingTerms_PaymentTerms? PaymentTerms { get; }
         /// <summary>
@@ -1623,7 +1621,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
     }
 
     /// <summary>
-    /// This union type is used by the **PaymentTerms** and **BusinessPolicy** type to display payment terms for a listing, including immediate payment requirement, accepted offline payment methods, and motor vehicle deposit details.
+    /// This union type is used by the **PaymentTerms** and **BusinessPolicy** type to display payment terms for a listing, including accepted offline payment methods and motor vehicle deposit details.
     /// </summary>
     public partial interface ICreateSecondChanceListing_CreateSecondChanceListing_Listing_ListingTerms_PaymentTerms_1
     {
@@ -1643,9 +1641,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
     public partial interface ICreateSecondChanceListing_CreateSecondChanceListing_Listing_ListingTerms_PaymentTerms_PaymentTerms_1 : ICreateSecondChanceListing_CreateSecondChanceListing_Listing_ListingTerms_PaymentTerms_1
     {
         /// <summary>
-        /// This field is set to `true` if the seller requires immediate payment for fixed price listings and auction listings where the 'Buy it Now' option is used.
-        ///
-        /// **Default**: false
+        /// **Deprecated**: Immediate payment is no longer a seller setting, but is determined by eBay based on listing type and purchase scenario. The value in this field should not be considered and is subject to removal at a later date.
         /// </summary>
         public bool? ImmediatePay { get; }
     }
@@ -1727,7 +1723,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
         /// </summary>
         public ICreateSecondChanceListing_CreateSecondChanceListing_Listing_ListingTerms_FulfillmentTerms_1? FulfillmentTerms { get; }
         /// <summary>
-        /// This object provides various payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information.
+        /// This object provides various payment terms and information for the listing, including offline payment methods and motor vehicle deposit information.
         /// </summary>
         public ICreateSecondChanceListing_CreateSecondChanceListing_Listing_ListingTerms_PaymentTerms_1? PaymentTerms { get; }
         /// <summary>
@@ -4072,9 +4068,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
         public string __typename { get; }
 
         /// <summary>
-        /// This field is set to `true` if the seller requires immediate payment for fixed price listings and auction listings where the 'Buy it Now' option is used.
-        ///
-        /// **Default**: false
+        /// **Deprecated**: Immediate payment is no longer a seller setting, but is determined by eBay based on listing type and purchase scenario. The value in this field should not be considered and is subject to removal at a later date.
         /// </summary>
         public bool? ImmediatePay { get; }
 
@@ -4347,7 +4341,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
         public ICreateSecondChanceListing_CreateSecondChanceListing_Listing_ListingTerms_FulfillmentTerms? FulfillmentTerms { get; }
 
         /// <summary>
-        /// This object provides various payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information.
+        /// This object provides various payment terms and information for the listing, including offline payment methods and motor vehicle deposit information.
         /// </summary>
         public ICreateSecondChanceListing_CreateSecondChanceListing_Listing_ListingTerms_PaymentTerms? PaymentTerms { get; }
 
@@ -7675,9 +7669,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
         public string __typename { get; }
 
         /// <summary>
-        /// This field is set to `true` if the seller requires immediate payment for fixed price listings and auction listings where the 'Buy it Now' option is used.
-        ///
-        /// **Default**: false
+        /// **Deprecated**: Immediate payment is no longer a seller setting, but is determined by eBay based on listing type and purchase scenario. The value in this field should not be considered and is subject to removal at a later date.
         /// </summary>
         public bool? ImmediatePay { get; }
 
@@ -7950,7 +7942,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
         public ICreateSecondChanceListing_CreateSecondChanceListing_Listing_ListingTerms_FulfillmentTerms_1? FulfillmentTerms { get; }
 
         /// <summary>
-        /// This object provides various payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information.
+        /// This object provides various payment terms and information for the listing, including offline payment methods and motor vehicle deposit information.
         /// </summary>
         public ICreateSecondChanceListing_CreateSecondChanceListing_Listing_ListingTerms_PaymentTerms_1? PaymentTerms { get; }
 
