@@ -27,6 +27,8 @@ namespace EBay.ListingManagement.Generated.GraphQL
     {
         /// <summary>
         /// This mutation is used to perform a bulk update of price and quantity for multiple fixed price items for a single-SKU or multi-SKU listing. In the output, the operation returns the corresponding item in the successes list for items that were updated and the failure list for items where issues occurred during the update. The operation returns either the updated listing details or error information if the update fails. This field only returns null under exceptional circumstances, such as when an execution error is raised.
+        ///
+        /// **Note:** This mutation does not currently support listings that were created through the Inventory API. Attempting to perform this operation on an Inventory API-created listing will return the `LSTNG_INVENTORY_LISTINGS_NOT_EDITABLE` error. To revise, relist, or end such listings, continue using the Inventory API (for example, **bulkUpdatePriceQuantity**, Inventory Item, and Offer operations). Note that the Inventory API remains a fully supported path and is not being deprecated with the Trading API.
         /// </summary>
         public IBulkUpdateInventory_BulkUpdateInventory? BulkUpdateInventory { get; }
     }
@@ -43,6 +45,8 @@ namespace EBay.ListingManagement.Generated.GraphQL
 
         /// <summary>
         /// This mutation is used to perform a bulk update of price and quantity for multiple fixed price items for a single-SKU or multi-SKU listing. In the output, the operation returns the corresponding item in the successes list for items that were updated and the failure list for items where issues occurred during the update. The operation returns either the updated listing details or error information if the update fails. This field only returns null under exceptional circumstances, such as when an execution error is raised.
+        ///
+        /// **Note:** This mutation does not currently support listings that were created through the Inventory API. Attempting to perform this operation on an Inventory API-created listing will return the `LSTNG_INVENTORY_LISTINGS_NOT_EDITABLE` error. To revise, relist, or end such listings, continue using the Inventory API (for example, **bulkUpdatePriceQuantity**, Inventory Item, and Offer operations). Note that the Inventory API remains a fully supported path and is not being deprecated with the Trading API.
         /// </summary>
         public IBulkUpdateInventory_BulkUpdateInventory? BulkUpdateInventory { get; }
 

@@ -48,9 +48,9 @@ namespace EBay.ListingManagement.Generated.Stores.Store.Categories.Item
         {
         }
         /// <summary>
-        /// This method is used to delete one custom category of a user&apos;s eBay store through an asynchronous request. A successful call returns the &lt;b&gt;getStoreTask&lt;/b&gt; URI in the Location response header. Call &lt;b&gt;getStoreTask&lt;/b&gt; (or &lt;b&gt;getStoreTasks&lt;/b&gt;) method to retrieve the status of the delete category operation.&lt;br&gt;&lt;br&gt;&lt;div class=&quot;msgbox_important&quot;&gt;&lt;p class=&quot;msgbox_importantInDiv&quot; data-mc-autonum=&quot;&amp;lt;b&amp;gt;&amp;lt;span style=&amp;quot;color: #dd1e31;&amp;quot; class=&amp;quot;mcFormatColor&amp;quot;&amp;gt;Important! &amp;lt;/span&amp;gt;&amp;lt;/b&amp;gt;&quot;&gt;&lt;span class=&quot;autonumber&quot;&gt;&lt;span&gt;&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important!&lt;/span&gt;&lt;/b&gt;&lt;/span&gt;&lt;/span&gt; If you initiate a category change, you cannot make additional category changes until the previous change request has completed. Use getStoreTask (or getStoreTasks) method to get latest status of your last request.&lt;/p&gt;&lt;/div&gt;
+        /// This method is used to delete one custom category on a user&apos;s eBay store through an asynchronous request. A successful call returns the &lt;b&gt;getStoreTask&lt;/b&gt; URI in the &lt;b&gt;Location&lt;/b&gt; response header. Call &lt;b&gt;getStoreTask&lt;/b&gt; (or &lt;b&gt;getStoreTasks&lt;/b&gt;) method to retrieve the status of the delete category operation.&lt;br&gt;&lt;br&gt;&lt;div class=&quot;msgbox_important&quot;&gt;&lt;p class=&quot;msgbox_importantInDiv&quot; data-mc-autonum=&quot;&amp;lt;b&amp;gt;&amp;lt;span style=&amp;quot;color: #dd1e31;&amp;quot; class=&amp;quot;mcFormatColor&amp;quot;&amp;gt;Important! &amp;lt;/span&amp;gt;&amp;lt;/b&amp;gt;&quot;&gt;&lt;span class=&quot;autonumber&quot;&gt;&lt;span&gt;&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important!&lt;/span&gt;&lt;/b&gt;&lt;/span&gt;&lt;/span&gt; If you initiate a category change, you cannot make additional category changes until the previous change request has completed. Use &lt;b&gt;getStoreTask&lt;/b&gt; (or &lt;b&gt;getStoreTasks&lt;/b&gt;) method to get latest status of your last request.&lt;/p&gt;&lt;/div&gt;
         /// </summary>
-        /// <param name="body">This call is used to delete one category of a user&apos;s eBay store.</param>
+        /// <param name="body">This method is used to delete one category on a user&apos;s eBay store.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::EBay.ListingManagement.Generated.Stores.Models.Error">When receiving a 400 status code</exception>
@@ -74,9 +74,9 @@ namespace EBay.ListingManagement.Generated.Stores.Store.Categories.Item
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// This method is used to rename the single category of a user&apos;s eBay store through a synchronous request.
+        /// This method is used to rename a single store category on a user&apos;s eBay Store through a synchronous request.
         /// </summary>
-        /// <param name="body">This call is used to rename the single category of a user&apos;s eBay store.</param>
+        /// <param name="body">This method is used to rename a single store category on a user&apos;s eBay Store.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::EBay.ListingManagement.Generated.Stores.Models.Error">When receiving a 400 status code</exception>
@@ -100,10 +100,10 @@ namespace EBay.ListingManagement.Generated.Stores.Store.Categories.Item
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// This method is used to delete one custom category of a user&apos;s eBay store through an asynchronous request. A successful call returns the &lt;b&gt;getStoreTask&lt;/b&gt; URI in the Location response header. Call &lt;b&gt;getStoreTask&lt;/b&gt; (or &lt;b&gt;getStoreTasks&lt;/b&gt;) method to retrieve the status of the delete category operation.&lt;br&gt;&lt;br&gt;&lt;div class=&quot;msgbox_important&quot;&gt;&lt;p class=&quot;msgbox_importantInDiv&quot; data-mc-autonum=&quot;&amp;lt;b&amp;gt;&amp;lt;span style=&amp;quot;color: #dd1e31;&amp;quot; class=&amp;quot;mcFormatColor&amp;quot;&amp;gt;Important! &amp;lt;/span&amp;gt;&amp;lt;/b&amp;gt;&quot;&gt;&lt;span class=&quot;autonumber&quot;&gt;&lt;span&gt;&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important!&lt;/span&gt;&lt;/b&gt;&lt;/span&gt;&lt;/span&gt; If you initiate a category change, you cannot make additional category changes until the previous change request has completed. Use getStoreTask (or getStoreTasks) method to get latest status of your last request.&lt;/p&gt;&lt;/div&gt;
+        /// This method is used to delete one custom category on a user&apos;s eBay store through an asynchronous request. A successful call returns the &lt;b&gt;getStoreTask&lt;/b&gt; URI in the &lt;b&gt;Location&lt;/b&gt; response header. Call &lt;b&gt;getStoreTask&lt;/b&gt; (or &lt;b&gt;getStoreTasks&lt;/b&gt;) method to retrieve the status of the delete category operation.&lt;br&gt;&lt;br&gt;&lt;div class=&quot;msgbox_important&quot;&gt;&lt;p class=&quot;msgbox_importantInDiv&quot; data-mc-autonum=&quot;&amp;lt;b&amp;gt;&amp;lt;span style=&amp;quot;color: #dd1e31;&amp;quot; class=&amp;quot;mcFormatColor&amp;quot;&amp;gt;Important! &amp;lt;/span&amp;gt;&amp;lt;/b&amp;gt;&quot;&gt;&lt;span class=&quot;autonumber&quot;&gt;&lt;span&gt;&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important!&lt;/span&gt;&lt;/b&gt;&lt;/span&gt;&lt;/span&gt; If you initiate a category change, you cannot make additional category changes until the previous change request has completed. Use &lt;b&gt;getStoreTask&lt;/b&gt; (or &lt;b&gt;getStoreTasks&lt;/b&gt;) method to get latest status of your last request.&lt;/p&gt;&lt;/div&gt;
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">This call is used to delete one category of a user&apos;s eBay store.</param>
+        /// <param name="body">This method is used to delete one category on a user&apos;s eBay store.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -122,10 +122,10 @@ namespace EBay.ListingManagement.Generated.Stores.Store.Categories.Item
             return requestInfo;
         }
         /// <summary>
-        /// This method is used to rename the single category of a user&apos;s eBay store through a synchronous request.
+        /// This method is used to rename a single store category on a user&apos;s eBay Store through a synchronous request.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">This call is used to rename the single category of a user&apos;s eBay store.</param>
+        /// <param name="body">This method is used to rename a single store category on a user&apos;s eBay Store.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

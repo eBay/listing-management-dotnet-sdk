@@ -427,7 +427,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
         /// <summary>
         /// The size of the video file in bytes.
         /// </summary>
-        public int Size { get; }
+        public string Size { get; }
         /// <summary>
         /// The current status of the video processing.
         /// </summary>
@@ -1671,7 +1671,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
     /// </summary>
     public partial class VideosByIds_VideosByIds_VideoList_Video_Video : global::System.IEquatable<VideosByIds_VideosByIds_VideoList_Video_Video>, IVideosByIds_VideosByIds_VideoList_Video_Video
     {
-        public VideosByIds_VideosByIds_VideoList_Video_Video(string videoId, string? description, global::System.DateTimeOffset expiresAt, int? height, IVideosByIds_VideosByIds_VideoList_Video_Moderation? moderation, global::System.Collections.Generic.IReadOnlyList<IVideosByIds_VideosByIds_VideoList_Video_Playlists>? playlists, IVideosByIds_VideosByIds_VideoList_Video_ProcessingFailure? processingFailure, int size, VideoStatusEnum status, IVideosByIds_VideosByIds_VideoList_Video_Thumbnail? thumbnail, string? title, global::System.TimeSpan? videoDuration, int? width)
+        public VideosByIds_VideosByIds_VideoList_Video_Video(string videoId, string? description, global::System.DateTimeOffset expiresAt, int? height, IVideosByIds_VideosByIds_VideoList_Video_Moderation? moderation, global::System.Collections.Generic.IReadOnlyList<IVideosByIds_VideosByIds_VideoList_Video_Playlists>? playlists, IVideosByIds_VideosByIds_VideoList_Video_ProcessingFailure? processingFailure, string size, VideoStatusEnum status, IVideosByIds_VideosByIds_VideoList_Video_Thumbnail? thumbnail, string? title, global::System.TimeSpan? videoDuration, int? width)
         {
             this.VideoId = videoId;
             this.Description = description;
@@ -1738,7 +1738,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
         /// <summary>
         /// The size of the video file in bytes.
         /// </summary>
-        public int Size { get; }
+        public string Size { get; }
 
         /// <summary>
         /// The current status of the video processing.
@@ -1854,7 +1854,10 @@ namespace EBay.ListingManagement.Generated.GraphQL
                 {
                     hash ^= 397 * ProcessingFailure.GetHashCode();
                 }
-                hash ^= 397 * Size.GetHashCode();
+                if (Size is not null)
+                {
+                    hash ^= 397 * Size.GetHashCode();
+                }
                 hash ^= 397 * Status.GetHashCode();
                 if (Thumbnail is not null)
                 {
@@ -2229,7 +2232,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
                     GraphQLJson.MapRef(GraphQLJson.Optional(element, "moderation"), v0 => Parse_VideosByIds_VideosByIds_VideoList_Video_Moderation(v0)),
                     GraphQLJson.MapRef(GraphQLJson.Optional(element, "playlists"), v0 => GraphQLJson.ReadList(v0, i1 => Parse_VideosByIds_VideosByIds_VideoList_Video_Playlists(i1))),
                     GraphQLJson.MapRef(GraphQLJson.Optional(element, "processingFailure"), v0 => Parse_VideosByIds_VideosByIds_VideoList_Video_ProcessingFailure(v0)),
-                    GraphQLJson.ReadInt32(GraphQLJson.Required(element, "size")),
+                    GraphQLJson.ReadString(GraphQLJson.Required(element, "size")),
                     VideoStatusEnumSerializer.Parse(GraphQLJson.ReadString(GraphQLJson.Required(element, "status"))),
                     GraphQLJson.MapRef(GraphQLJson.Optional(element, "thumbnail"), v0 => Parse_VideosByIds_VideosByIds_VideoList_Video_Thumbnail(v0)),
                     GraphQLJson.MapRef(GraphQLJson.Optional(element, "title"), v0 => GraphQLJson.ReadString(v0)),

@@ -21,7 +21,7 @@ using EBay.ListingManagement.Clients.GraphQL;
 namespace EBay.ListingManagement.Generated.GraphQL
 {
     /// <summary>
-    /// This type is used to provide various payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information. This type also has a **businessPolicyId** field that is used to associate a payment business policy with the listing.
+    /// This type is used to provide various payment terms and information for the listing, including offline payment methods and motor vehicle deposit information. This type also has a **businessPolicyId** field that is used to associate a payment business policy with the listing.
     /// </summary>
     public partial class CreateListingPaymentTermsInput : global::System.IEquatable<CreateListingPaymentTermsInput>
     {
@@ -50,7 +50,9 @@ namespace EBay.ListingManagement.Generated.GraphQL
         }
 
         /// <summary>
-        /// This field should be included and set to `true` if the seller wishes to require immediate payment for fixed price listings and auction listings where the 'Buy it Now' option is used.
+        /// **Deprecated**: Immediate payment is no longer a seller setting, and this field no longer controls payment routing. eBay now determines whether immediate payment is required for each transaction type. For example, standard fixed-price listings and Motors listings with a deposit route buyers directly to checkout, while valid Commit to Buy cases (such as Freight, or Motors listings without a deposit request) continue to route to Commit to Buy. Any value submitted in this field is ignored.
+        ///
+        /// If this field is submitted, the call still succeeds, and a warning is returned in the **warnings** array with the warning code `LSTNG_IMMEDIATE_PAY_DEPRECATED` and the message "Immediate pay is deprecated. eBay automatically determines whether immediate payment is required, and any provided value is ignored." This field will be retired in a future release and applications should stop sending this field.
         ///
         /// **Note**: This field is not applicable if the seller is using business policies.
         ///

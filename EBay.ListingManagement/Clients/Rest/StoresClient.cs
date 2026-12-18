@@ -53,7 +53,7 @@ public sealed class StoresClient
     /// <summary>
     /// This method is used to add a single new custom category to a user's eBay store through an asynchronous request. A successful call returns the <b>getStoreTask</b> URI in the Location response header. Call <b>getStoreTask</b> (or <b>getStoreTasks</b>) method to retrieve the status of the add category operation.
     /// <b>Note:</b> Three levels of store categories are supported.
-    /// Important! "&gt;<b>Important!</b> If you initiate a category change, you cannot make additional category changes until the previous change request has completed. Use getStoreTask (or getStoreTasks) method to get latest status of your last request.
+    /// Important! "&gt;<b>Important!</b> If you initiate a category change, you cannot make additional category changes until the previous change request has completed. Use <b>getStoreTask</b> (or <b>getStoreTasks</b>) method to get latest status of your last request.
     /// </summary>
     public Task AddStoreCategoryAsync(
         AddStoreCategoryRequestType body,
@@ -69,7 +69,7 @@ public sealed class StoresClient
         }, ct));
 
     /// <summary>
-    /// This method is used to rename the single category of a user's eBay store through a synchronous request.
+    /// This method is used to rename a single store category on a user's eBay Store through a synchronous request.
     /// </summary>
     public Task RenameStoreCategoryAsync(
         string categoryId,
@@ -86,8 +86,8 @@ public sealed class StoresClient
         }, ct));
 
     /// <summary>
-    /// This method is used to delete one custom category of a user's eBay store through an asynchronous request. A successful call returns the <b>getStoreTask</b> URI in the Location response header. Call <b>getStoreTask</b> (or <b>getStoreTasks</b>) method to retrieve the status of the delete category operation.
-    /// Important! "&gt;<b>Important!</b> If you initiate a category change, you cannot make additional category changes until the previous change request has completed. Use getStoreTask (or getStoreTasks) method to get latest status of your last request.
+    /// This method is used to delete one custom category on a user's eBay store through an asynchronous request. A successful call returns the <b>getStoreTask</b> URI in the <b>Location</b> response header. Call <b>getStoreTask</b> (or <b>getStoreTasks</b>) method to retrieve the status of the delete category operation.
+    /// Important! "&gt;<b>Important!</b> If you initiate a category change, you cannot make additional category changes until the previous change request has completed. Use <b>getStoreTask</b> (or <b>getStoreTasks</b>) method to get latest status of your last request.
     /// </summary>
     public Task DeleteStoreCategoryAsync(
         string categoryId,
@@ -135,7 +135,7 @@ public sealed class StoresClient
         }, ct));
 
     /// <summary>
-    /// This method retrieves the status of all async store tasks for a store. Every task is set as FAILED or COMPLETED once it's execution time reaches 24 hours.
+    /// This method retrieves the status of all recent async store operation tasks for an eBay store. Every task goes to either the <c>FAILED</c> or <c>COMPLETED</c> state within 24 hours after the task is submitted.
     /// </summary>
     public Task<GetStoreTasksResponseType?> GetStoreTasksAsync(
         string? accessToken = null,
@@ -150,8 +150,8 @@ public sealed class StoresClient
         }, ct));
 
     /// <summary>
-    /// This method is used to move an existing user's eBay store custom category through an asynchronous request. A successful call returns the <b>getStoreTask</b> URI in the Location response header. The user calls <b>getStoreTask</b> to retrieve the status of the move category operation.
-    /// Important! "&gt;<b>Important!</b> If you initiate a category change, you cannot make additional category changes until the previous change request has completed. Use getStoreTask (or getStoreTasks) method to get latest status of your last request.
+    /// This method is used to move an existing user's eBay store custom category through an asynchronous request. A successful call returns the <b>getStoreTask</b> URI in the <b>Location</b> response header. The user calls <b>getStoreTask</b> to retrieve the status of the move category operation.
+    /// Important! "&gt;<b>Important!</b> If you initiate a category change, you cannot make additional category changes until the previous change request has completed. Use <b>getStoreTask</b> (or <b>getStoreTasks</b>) method to get latest status of your request.
     /// </summary>
     public Task MoveStoreCategoryAsync(
         MoveStoreCategoryRequestType body,

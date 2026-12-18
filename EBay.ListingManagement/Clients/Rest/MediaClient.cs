@@ -285,7 +285,6 @@ public sealed class MediaClient
     /// This method downloads the file associated with the specified document ID. Access depends on the document’s state:
     /// - SUBMITTED: Only the document owner can download it
     /// - PUBLISHED: The document is no longer restricted to the owner and can be downloaded by authorized parties involved in the specific post‑order flow based on the <b>documentUsageType</b>
-    /// <b>Note: </b>This method is currently restricted and requires a special <b>OAuth scope</b> not available to all users.
     /// <b>Note: </b>After a document is uploaded (but not yet published), its status is <b>SUBMITTED</b>. Once its identifier is linked to a post‑order entity through an eBay GraphQL mutation, the status changes to <b>PUBLISHED</b>. A post-order entity is part of eBay's order management for activities after purchase (such as returns).
     /// Important! "&gt;<b>Important! </b>The document must be in the <b>SUBMITTED</b> or <b>PUBLISHED</b> state to be downloadable. All documents (published or submitted) expire and become inaccessible after their expiration date.
     /// </summary>
@@ -304,7 +303,6 @@ public sealed class MediaClient
 
     /// <summary>
     /// This method deletes a previously uploaded document by its document ID. Only documents in <b>SUBMITTED</b> state can be removed; documents in the <b>PUBLISHED</b> state cannot be deleted.
-    /// <b>Note: </b>This method is currently restricted and requires a special <b>OAuth scope</b> not available to all users.
     /// <b>Note: </b>After a document is uploaded (but not yet published), its status is <b>SUBMITTED</b>. When its identifier is associated with a post‑order entity through an eBay GraphQL mutation, the status changes to <b>PUBLISHED</b>. A post-order entity is part of eBay's order management for activities after purchase (such as returns).
     /// Important! "&gt;<b>Important! </b>All documents, whether submitted or published, expire and become inaccessible after their expiration date.
     /// </summary>
@@ -324,7 +322,6 @@ public sealed class MediaClient
     /// <summary>
     /// This method uploads a document for post‑order processes (for example, a seller providing a return shipping label).
     /// Supported file types include .PDF, .JPEG/.JPG, .BMP, .GIF and .PNG, with a maximum file size of 5 MB (5,242,880 bytes).
-    /// <b>Note: </b>This method is currently restricted and requires a special <b>OAuth scope</b> not available to all users.
     /// <b>Note: </b>Animated and multi-page PNG files are not currently supported. For multi-page content, use PDF. The maximum number of pages allowed varies by the <b>documentUsageType</b>.
     /// Send a multipart/form‑data request with:
     /// - <b>file</b>: the document file, set <c>key: file</c>

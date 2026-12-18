@@ -31,7 +31,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
         /// <summary>
         /// This array is used to pass in the unique identifiers of the listings to retrieve.
         ///
-        /// **Note**: With the initial release, only one eBay listing may be retrieved with this query.
+        /// **Note**: Only one listing ID may be provided per **sellerListings** call. If more than one listing ID is submitted, a **ListingIdsMaxLimitError** (`LSTNG_LISTING_IDS_TOO_MANY`) is returned with a `maxAllowed` value of `1`.
         /// </summary>
         public global::System.Collections.Generic.IReadOnlyList<SellerListingInput> Listings
         {
