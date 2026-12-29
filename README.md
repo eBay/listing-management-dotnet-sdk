@@ -7,7 +7,13 @@ Create and manage listings and inventory, upload media, and work with feeds and 
 
 ## Installation
 
-The package `EBay.ListingManagement` is not on nuget.org yet. Reference the project, or build the package and add it to a local feed:
+Install from [NuGet](https://www.nuget.org/packages/EBay.ListingManagement):
+
+```bash
+dotnet add package EBay.ListingManagement
+```
+
+Or build from source:
 
 ```bash
 dotnet pack EBay.ListingManagement -c Release -o artifacts/packages
