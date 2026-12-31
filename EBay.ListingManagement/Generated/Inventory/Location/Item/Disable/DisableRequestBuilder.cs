@@ -48,7 +48,7 @@ namespace EBay.ListingManagement.Generated.Inventory.Location.Item.Disable
         {
         }
         /// <summary>
-        /// This call disables the inventory location that is specified in the &lt;strong&gt;merchantLocationKey&lt;/strong&gt; path parameter. Sellers can not load/modify inventory to disabled locations. Note that disabling a location will not affect any active eBay listings associated with the disabled location, but the seller will not be able modify the offers associated with a disabled location.&lt;/p&gt;&lt;p&gt;A successful call will return an HTTP status value of &lt;code&gt;200 OK&lt;/code&gt;.
+        /// This call disables the inventory location that is specified in the &lt;strong&gt;merchantLocationKey&lt;/strong&gt; path parameter. Sellers can not load/modify inventory to disabled locations. Note that disabling a location will not affect any active eBay listings associated with the disabled location, but the seller will not be able to modify the offers associated with a disabled location.&lt;/p&gt;&lt;p&gt;A successful call will return an HTTP status value of &lt;code&gt;200 OK&lt;/code&gt;.
         /// </summary>
         /// <returns>A <see cref="global::EBay.ListingManagement.Generated.Inventory.Location.Item.Disable.DisablePostResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -75,7 +75,7 @@ namespace EBay.ListingManagement.Generated.Inventory.Location.Item.Disable
             return await RequestAdapter.SendAsync<global::EBay.ListingManagement.Generated.Inventory.Location.Item.Disable.DisablePostResponse>(requestInfo, global::EBay.ListingManagement.Generated.Inventory.Location.Item.Disable.DisablePostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// This call disables the inventory location that is specified in the &lt;strong&gt;merchantLocationKey&lt;/strong&gt; path parameter. Sellers can not load/modify inventory to disabled locations. Note that disabling a location will not affect any active eBay listings associated with the disabled location, but the seller will not be able modify the offers associated with a disabled location.&lt;/p&gt;&lt;p&gt;A successful call will return an HTTP status value of &lt;code&gt;200 OK&lt;/code&gt;.
+        /// This call disables the inventory location that is specified in the &lt;strong&gt;merchantLocationKey&lt;/strong&gt; path parameter. Sellers can not load/modify inventory to disabled locations. Note that disabling a location will not affect any active eBay listings associated with the disabled location, but the seller will not be able to modify the offers associated with a disabled location.&lt;/p&gt;&lt;p&gt;A successful call will return an HTTP status value of &lt;code&gt;200 OK&lt;/code&gt;.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

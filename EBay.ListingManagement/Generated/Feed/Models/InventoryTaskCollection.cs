@@ -57,7 +57,7 @@ namespace EBay.ListingManagement.Generated.Feed.Models
 #else
         public string Prev { get; set; }
 #endif
-        /// <summary>An array of the inventory tasks on this page. The tasks are sorted by creation date.&lt;br /&gt;&lt;br /&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; An empty array is returned if the filter criteria excludes all tasks.&lt;/span&gt;</summary>
+        /// <summary>An array of the inventory tasks on this page. The tasks are sorted by creation date.&lt;br /&gt;&lt;br /&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; An empty array is returned if the filter criteria exclude all tasks.&lt;/span&gt;</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::EBay.ListingManagement.Generated.Feed.Models.InventoryTask>? Tasks { get; set; }

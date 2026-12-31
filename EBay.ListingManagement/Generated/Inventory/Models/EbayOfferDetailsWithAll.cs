@@ -57,7 +57,7 @@ namespace EBay.ListingManagement.Generated.Inventory.Models
 #endif
         /// <summary>This enumerated value indicates the listing format of the offer.</summary>
         public global::EBay.ListingManagement.Generated.Inventory.Models.FormatTypeEnum? Format { get; set; }
-        /// <summary>This field is returned as &lt;code&gt;true&lt;/code&gt; if the private listing feature has been enabled for the offer. Sellers may want to use this feature when they believe that a listing&apos;s potential bidders/buyers would not want their obfuscated user IDs (and feedback scores) exposed to other users. &lt;br&gt;&lt;br&gt;This field is always returned even if not explicitly set in the offer. It defaults to &lt;code&gt;false&lt;/code&gt;, so will get returned as &lt;code&gt;false&lt;/code&gt; if seller does not set this feature with a &apos;Create&apos; or &apos;Update&apos; offer method.</summary>
+        /// <summary>This field is returned as &lt;code&gt;true&lt;/code&gt; if the private listing feature has been enabled for the offer. Sellers may want to use this feature when they believe that a listing&apos;s potential bidders/buyers would not want their obfuscated user IDs (and feedback scores) exposed to other users. &lt;br&gt;&lt;br&gt;This field is always returned even if not explicitly set in the offer. It defaults to &lt;code&gt;false&lt;/code&gt;, so will get returned as &lt;code&gt;false&lt;/code&gt; if the seller does not set this feature with a &apos;Create&apos; or &apos;Update&apos; offer method.</summary>
         public bool? HideBuyerDetails { get; set; }
         /// <summary>This field indicates whether or not eBay product catalog details are applied to a listing. A value of &lt;code&gt;true&lt;/code&gt; indicates the listing corresponds to the eBay product associated with the provided product identifier. The product identifier is provided in &lt;strong&gt;createOrReplaceInventoryItem&lt;/strong&gt;.&lt;p&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; Though the &lt;strong&gt;includeCatalogProductDetails&lt;/strong&gt; parameter is not required to be submitted in the request, the parameter defaults to &apos;true&apos; if omitted.&lt;/span&gt;&lt;/p&gt;</summary>
         public bool? IncludeCatalogProductDetails { get; set; }
@@ -95,7 +95,7 @@ namespace EBay.ListingManagement.Generated.Inventory.Models
 #else
         public string ListingStartDate { get; set; }
 #endif
-        /// <summary>This field is only applicable and returned if the listing is a lot listing. A lot listing is a listing that has multiple quantity of the same product. An example would be a set of four identical car tires. The integer value in this field is the number of identical items being sold through the lot listing.</summary>
+        /// <summary>This field is only applicable and returned if the listing is a lot listing. A lot listing is a listing that has multiple quantities of the same product. An example would be a set of four identical car tires. The integer value in this field is the number of identical items being sold through the lot listing.</summary>
         public int? LotSize { get; set; }
         /// <summary>This enumeration value is the unique identifier of the eBay site on which the offer is available, or will be made available.</summary>
         public global::EBay.ListingManagement.Generated.Inventory.Models.MarketplaceEnum? MarketplaceId { get; set; }
@@ -123,7 +123,7 @@ namespace EBay.ListingManagement.Generated.Inventory.Models
 #else
         public global::EBay.ListingManagement.Generated.Inventory.Models.PricingSummary PricingSummary { get; set; }
 #endif
-        /// <summary>This field is only applicable and set if the seller wishes to set a restriction on the purchase quantity of an inventory item per seller. If this field is set by the seller for the offer, then each distinct buyer may purchase up to, but not exceed the quantity in this field. So, if this field&apos;s value is &lt;code&gt;5&lt;/code&gt;, each buyer may purchase a quantity of the inventory item between one and five, and the purchases can occur in one multiple-quantity purchase, or over multiple transactions. If a buyer attempts to purchase one or more of these products, and the cumulative quantity will take the buyer beyond the quantity limit, that buyer will be blocked from that purchase.&lt;br&gt;</summary>
+        /// <summary>This field is only applicable and set if the seller wishes to set a restriction on the purchase quantity of an inventory item per buyer. If this field is set by the seller for the offer, then each distinct buyer may purchase up to, but not exceeding the quantity in this field. So, if this field&apos;s value is &lt;code&gt;5&lt;/code&gt;, each buyer may purchase a quantity of the inventory item between one and five, and the purchases can occur in one multiple-quantity purchase, or over multiple transactions. If a buyer attempts to purchase one or more of these products, and the cumulative quantity will take the buyer beyond the quantity limit, that buyer will be blocked from that purchase.&lt;br&gt;</summary>
         public int? QuantityLimitPerBuyer { get; set; }
         /// <summary>This container is used by the seller to provide regulatory information.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

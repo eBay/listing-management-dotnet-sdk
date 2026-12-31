@@ -53,7 +53,7 @@ namespace EBay.ListingManagement.Generated.Inventory.Models
 #else
         public string OfferId { get; set; }
 #endif
-        /// <summary>The HTTP status code returned in this field indicates the success or failure of publishing the offer specified in the &lt;strong&gt;offerId&lt;/strong&gt; field. See the &lt;strong&gt;HTTP status codes&lt;/strong&gt; table to see which each status code indicates.</summary>
+        /// <summary>The HTTP status code returned in this field indicates the success or failure of publishing the offer specified in the &lt;strong&gt;offerId&lt;/strong&gt; field. See the &lt;strong&gt;HTTP status codes&lt;/strong&gt; table to see what each status code indicates.</summary>
         public int? StatusCode { get; set; }
         /// <summary>This container will be returned if there were one or more warnings associated with publishing the offer.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

@@ -29,7 +29,7 @@ namespace EBay.ListingManagement.Generated.Inventory.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The details of each inventory item that is being created or updated is passed in under this container. Up to 25 inventory item records can be created and/or updated with one &lt;strong&gt;bulkCreateOrReplaceInventoryItem&lt;/strong&gt; call.</summary>
+        /// <summary>The details of each inventory item that is being created or updated are passed in under this container. Up to 25 inventory item records can be created and/or updated with one &lt;strong&gt;bulkCreateOrReplaceInventoryItem&lt;/strong&gt; call.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::EBay.ListingManagement.Generated.Inventory.Models.InventoryItemWithSkuLocale>? Requests { get; set; }

@@ -22,7 +22,7 @@ using System;
 namespace EBay.ListingManagement.Generated.Inventory.Models
 {
     /// <summary>
-    /// This type is used by the &lt;b&gt;createInventoryLocation&lt;/b&gt; call to provide an full or partial address of an inventory location.
+    /// This type is used by the &lt;b&gt;createInventoryLocation&lt;/b&gt; call to provide a full or partial address of an inventory location.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class LocationDetails : IAdditionalDataHolder, IParsable

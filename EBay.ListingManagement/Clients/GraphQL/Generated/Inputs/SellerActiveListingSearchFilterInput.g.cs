@@ -45,6 +45,8 @@ namespace EBay.ListingManagement.Generated.GraphQL
         private bool _set_marketplaces;
         private SellerListingDateTimeRangeInput? _value_modifiedAtRange;
         private bool _set_modifiedAtRange;
+        private bool? _value_onHold;
+        private bool _set_onHold;
         private SellerListingPriceRangeInput? _value_priceRange;
         private bool _set_priceRange;
         private global::System.Collections.Generic.IReadOnlyList<string>? _value_primaryCategoryIds;
@@ -124,6 +126,24 @@ namespace EBay.ListingManagement.Generated.GraphQL
             {
                 _set_modifiedAtRange = true;
                 _value_modifiedAtRange = value;
+            }
+        }
+
+        /// <summary>
+        /// Filter active listings by whether the listing is considered On Hold. When a listing is removed due to
+        /// a policy or legal violation, the listing is placed into an on-hold state for the duration of the
+        /// appeals window.
+        /// - `true` — return only active listings that are currently on hold.
+        /// - `false` — return only active listings that are not on hold.
+        /// - `null` / omitted — no hold-status filtering is applied; listings in both states are returned.
+        /// </summary>
+        public bool? OnHold
+        {
+            get => _value_onHold;
+            set
+            {
+                _set_onHold = true;
+                _value_onHold = value;
             }
         }
 
@@ -297,6 +317,19 @@ namespace EBay.ListingManagement.Generated.GraphQL
                 }
             }
 
+            if (_set_onHold)
+            {
+                writer.WritePropertyName("onHold");
+                if (!_value_onHold.HasValue)
+                {
+                    writer.WriteNullValue();
+                }
+                else
+                {
+                    GraphQLJson.WriteBoolean(writer, _value_onHold.Value);
+                }
+            }
+
             if (_set_priceRange)
             {
                 writer.WritePropertyName("priceRange");
@@ -407,6 +440,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
                 && GraphQLJson.SequenceEqual(ListingIds, other.ListingIds)
                 && GraphQLJson.SequenceEqual(Marketplaces, other.Marketplaces)
                 && global::System.Object.Equals(ModifiedAtRange, other.ModifiedAtRange)
+                && global::System.Object.Equals(OnHold, other.OnHold)
                 && global::System.Object.Equals(PriceRange, other.PriceRange)
                 && GraphQLJson.SequenceEqual(PrimaryCategoryIds, other.PrimaryCategoryIds)
                 && GraphQLJson.SequenceEqual(Skus, other.Skus)
@@ -451,6 +485,10 @@ namespace EBay.ListingManagement.Generated.GraphQL
                 if (ModifiedAtRange is not null)
                 {
                     hash ^= 397 * ModifiedAtRange.GetHashCode();
+                }
+                if (OnHold is not null)
+                {
+                    hash ^= 397 * OnHold.GetHashCode();
                 }
                 if (PriceRange is not null)
                 {

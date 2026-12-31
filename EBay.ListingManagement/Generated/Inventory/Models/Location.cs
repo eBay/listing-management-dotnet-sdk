@@ -22,7 +22,7 @@ using System;
 namespace EBay.ListingManagement.Generated.Inventory.Models
 {
     /// <summary>
-    /// A complex type that is used to provide the physical address of a location, and it geo-coordinates.
+    /// A complex type that is used to provide the physical address of a location, and its geo-coordinates.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Location : IAdditionalDataHolder, IParsable

@@ -95,7 +95,7 @@ namespace EBay.ListingManagement.Generated.Inventory.Models
 #else
         public string PostalCode { get; set; }
 #endif
-        /// <summary>The state of province of the Responsible Person&apos;s street address.&lt;br&gt;&lt;br&gt;&lt;b&gt;Maximum length&lt;/b&gt;: 64 characters</summary>
+        /// <summary>The state or province of the Responsible Person&apos;s street address.&lt;br&gt;&lt;br&gt;&lt;b&gt;Maximum length&lt;/b&gt;: 64 characters</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? StateOrProvince { get; set; }

@@ -57,7 +57,7 @@ namespace EBay.ListingManagement.Generated.Feed.Models
 #else
         public string Prev { get; set; }
 #endif
-        /// <summary>An array of the customer service tasks on this page. The tasks are sorted by creation date. An empty array is returned if the filter criteria excludes all tasks.</summary>
+        /// <summary>An array of the customer service tasks on this page. The tasks are sorted by creation date. An empty array is returned if the filter criteria exclude all tasks.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::EBay.ListingManagement.Generated.Feed.Models.ServiceMetricsTask>? Tasks { get; set; }
