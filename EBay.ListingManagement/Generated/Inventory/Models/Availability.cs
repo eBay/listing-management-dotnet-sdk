@@ -38,7 +38,7 @@ namespace EBay.ListingManagement.Generated.Inventory.Models
 #else
         public List<global::EBay.ListingManagement.Generated.Inventory.Models.PickupAtLocationAvailability> PickupAtLocationAvailability { get; set; }
 #endif
-        /// <summary>This container specifies the quantity of the inventory item that are available for purchase across one or more eBay marketplaces.</summary>
+        /// <summary>This container specifies the quantity of the inventory item that is available for purchase across one or more eBay marketplaces.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::EBay.ListingManagement.Generated.Inventory.Models.ShipToLocationAvailability? ShipToLocationAvailability { get; set; }

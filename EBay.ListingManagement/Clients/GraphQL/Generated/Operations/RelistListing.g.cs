@@ -27,6 +27,10 @@ namespace EBay.ListingManagement.Generated.GraphQL
     {
         /// <summary>
         /// This mutation is used to relist an ended eBay listing. Either the listing ID or the SKU value must be specified to identify the listing to be relisted. It is possible to relist a listing without making any changes to the listing at all, but any updates to the listing are allowed if desired. Regardless of whether changes are made or not, the relisted item will be treated as a new listing and will get a new **listingId** value. The new listing will also be subject to any applicable listing-related fees. The operation returns either the details of the newly created listing or error information if the relisting fails. This field only returns null under exceptional circumstances, such as when an execution error is raised.
+        ///
+        /// **Note:** This mutation does not currently support listings that were created through the Inventory API. Attempting to perform this operation on an Inventory API-created listing will return the `LSTNG_INVENTORY_LISTINGS_NOT_EDITABLE` error. To revise, relist, or end such listings, continue using the Inventory API (for example, **bulkUpdatePriceQuantity**, Inventory Item, and Offer operations). Note that the Inventory API remains a fully supported path and is not being deprecated with the Trading API.
+        ///
+        /// **Note**: The **immediatePay** field in **listingTerms.paymentTerms** is deprecated. If it is submitted, the value is ignored, the call still succeeds, and a deprecation warning (`LSTNG_IMMEDIATE_PAY_DEPRECATED`) is returned in the **warnings** array. See the **immediatePay** field description for details.
         /// </summary>
         public IRelistListing_RelistListing? RelistListing { get; }
     }
@@ -43,6 +47,10 @@ namespace EBay.ListingManagement.Generated.GraphQL
 
         /// <summary>
         /// This mutation is used to relist an ended eBay listing. Either the listing ID or the SKU value must be specified to identify the listing to be relisted. It is possible to relist a listing without making any changes to the listing at all, but any updates to the listing are allowed if desired. Regardless of whether changes are made or not, the relisted item will be treated as a new listing and will get a new **listingId** value. The new listing will also be subject to any applicable listing-related fees. The operation returns either the details of the newly created listing or error information if the relisting fails. This field only returns null under exceptional circumstances, such as when an execution error is raised.
+        ///
+        /// **Note:** This mutation does not currently support listings that were created through the Inventory API. Attempting to perform this operation on an Inventory API-created listing will return the `LSTNG_INVENTORY_LISTINGS_NOT_EDITABLE` error. To revise, relist, or end such listings, continue using the Inventory API (for example, **bulkUpdatePriceQuantity**, Inventory Item, and Offer operations). Note that the Inventory API remains a fully supported path and is not being deprecated with the Trading API.
+        ///
+        /// **Note**: The **immediatePay** field in **listingTerms.paymentTerms** is deprecated. If it is submitted, the value is ignored, the call still succeeds, and a deprecation warning (`LSTNG_IMMEDIATE_PAY_DEPRECATED`) is returned in the **warnings** array. See the **immediatePay** field description for details.
         /// </summary>
         public IRelistListing_RelistListing? RelistListing { get; }
 
@@ -714,7 +722,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
         /// </summary>
         public bool? FreeShippingAvailable { get; }
         /// <summary>
-        /// This field can be included and set to `true` if the seller wishes to use eBay's Global Shipping Program (GSP) to ship items internationally. With GSP, the seller ships the item to eBay's shipping partner, and that shipping partner handles all logistics of the international shipping leg. GSP is only available for listings on the eBay UK marketplace. eBay US has a similar program called eBay International Shipping, but there is currently no boolean field associated with this feature.
+        /// This field is deprecated along with eBay's Global Shipping Program (GSP) and should not be used. The eBay International Shipping (eIS) program has replaced GSP as eBay's intermediated international shipping program. eIS is an account-level setting that is available to eligible sellers on the eBay US, UK, Germany, and Canada marketplaces. If the seller's account is opted into this feature, no boolean flag needs to be set in the listing or in the shipping business policy. eIS will automatically be a shipping option if that seller ships internationally.
         /// </summary>
         public bool? GlobalShippingSupported { get; }
         /// <summary>
@@ -724,7 +732,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
     }
 
     /// <summary>
-    /// This union type is used by the **PaymentTerms** and **BusinessPolicy** type to display payment terms for a listing, including immediate payment requirement, accepted offline payment methods, and motor vehicle deposit details.
+    /// This union type is used by the **PaymentTerms** and **BusinessPolicy** type to display payment terms for a listing, including accepted offline payment methods and motor vehicle deposit details.
     /// </summary>
     public partial interface IRelistListing_RelistListing_Listing_ListingTerms_PaymentTerms
     {
@@ -748,9 +756,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
     public partial interface IRelistListing_RelistListing_Listing_ListingTerms_PaymentTerms_PaymentTerms : IRelistListing_RelistListing_Listing_ListingTerms_PaymentTerms
     {
         /// <summary>
-        /// This field is set to `true` if the seller requires immediate payment for fixed price listings and auction listings where the 'Buy it Now' option is used.
-        ///
-        /// **Default**: false
+        /// **Deprecated**: Immediate payment is no longer a seller setting, but is determined by eBay based on listing type and purchase scenario. The value in this field should not be considered and is subject to removal at a later date.
         /// </summary>
         public bool? ImmediatePay { get; }
     }
@@ -967,7 +973,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
         /// </summary>
         public IRelistListing_RelistListing_Listing_ListingTerms_FulfillmentTerms? FulfillmentTerms { get; }
         /// <summary>
-        /// This object provides various payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information.
+        /// This object provides various payment terms and information for the listing, including offline payment methods and motor vehicle deposit information.
         /// </summary>
         public IRelistListing_RelistListing_Listing_ListingTerms_PaymentTerms? PaymentTerms { get; }
         /// <summary>
@@ -1762,7 +1768,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
         /// </summary>
         public bool? FreeShippingAvailable { get; }
         /// <summary>
-        /// This field can be included and set to `true` if the seller wishes to use eBay's Global Shipping Program (GSP) to ship items internationally. With GSP, the seller ships the item to eBay's shipping partner, and that shipping partner handles all logistics of the international shipping leg. GSP is only available for listings on the eBay UK marketplace. eBay US has a similar program called eBay International Shipping, but there is currently no boolean field associated with this feature.
+        /// This field is deprecated along with eBay's Global Shipping Program (GSP) and should not be used. The eBay International Shipping (eIS) program has replaced GSP as eBay's intermediated international shipping program. eIS is an account-level setting that is available to eligible sellers on the eBay US, UK, Germany, and Canada marketplaces. If the seller's account is opted into this feature, no boolean flag needs to be set in the listing or in the shipping business policy. eIS will automatically be a shipping option if that seller ships internationally.
         /// </summary>
         public bool? GlobalShippingSupported { get; }
         /// <summary>
@@ -1772,7 +1778,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
     }
 
     /// <summary>
-    /// This union type is used by the **PaymentTerms** and **BusinessPolicy** type to display payment terms for a listing, including immediate payment requirement, accepted offline payment methods, and motor vehicle deposit details.
+    /// This union type is used by the **PaymentTerms** and **BusinessPolicy** type to display payment terms for a listing, including accepted offline payment methods and motor vehicle deposit details.
     /// </summary>
     public partial interface IRelistListing_RelistListing_Listing_ListingTerms_PaymentTerms_1
     {
@@ -1796,9 +1802,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
     public partial interface IRelistListing_RelistListing_Listing_ListingTerms_PaymentTerms_PaymentTerms_1 : IRelistListing_RelistListing_Listing_ListingTerms_PaymentTerms_1
     {
         /// <summary>
-        /// This field is set to `true` if the seller requires immediate payment for fixed price listings and auction listings where the 'Buy it Now' option is used.
-        ///
-        /// **Default**: false
+        /// **Deprecated**: Immediate payment is no longer a seller setting, but is determined by eBay based on listing type and purchase scenario. The value in this field should not be considered and is subject to removal at a later date.
         /// </summary>
         public bool? ImmediatePay { get; }
     }
@@ -1994,7 +1998,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
         /// </summary>
         public IRelistListing_RelistListing_Listing_ListingTerms_FulfillmentTerms_1? FulfillmentTerms { get; }
         /// <summary>
-        /// This object provides various payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information.
+        /// This object provides various payment terms and information for the listing, including offline payment methods and motor vehicle deposit information.
         /// </summary>
         public IRelistListing_RelistListing_Listing_ListingTerms_PaymentTerms_1? PaymentTerms { get; }
         /// <summary>
@@ -4237,7 +4241,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
         public bool? FreeShippingAvailable { get; }
 
         /// <summary>
-        /// This field can be included and set to `true` if the seller wishes to use eBay's Global Shipping Program (GSP) to ship items internationally. With GSP, the seller ships the item to eBay's shipping partner, and that shipping partner handles all logistics of the international shipping leg. GSP is only available for listings on the eBay UK marketplace. eBay US has a similar program called eBay International Shipping, but there is currently no boolean field associated with this feature.
+        /// This field is deprecated along with eBay's Global Shipping Program (GSP) and should not be used. The eBay International Shipping (eIS) program has replaced GSP as eBay's intermediated international shipping program. eIS is an account-level setting that is available to eligible sellers on the eBay US, UK, Germany, and Canada marketplaces. If the seller's account is opted into this feature, no boolean flag needs to be set in the listing or in the shipping business policy. eIS will automatically be a shipping option if that seller ships internationally.
         /// </summary>
         public bool? GlobalShippingSupported { get; }
 
@@ -4421,9 +4425,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
         public string __typename { get; }
 
         /// <summary>
-        /// This field is set to `true` if the seller requires immediate payment for fixed price listings and auction listings where the 'Buy it Now' option is used.
-        ///
-        /// **Default**: false
+        /// **Deprecated**: Immediate payment is no longer a seller setting, but is determined by eBay based on listing type and purchase scenario. The value in this field should not be considered and is subject to removal at a later date.
         /// </summary>
         public bool? ImmediatePay { get; }
 
@@ -5144,7 +5146,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
         public IRelistListing_RelistListing_Listing_ListingTerms_FulfillmentTerms? FulfillmentTerms { get; }
 
         /// <summary>
-        /// This object provides various payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information.
+        /// This object provides various payment terms and information for the listing, including offline payment methods and motor vehicle deposit information.
         /// </summary>
         public IRelistListing_RelistListing_Listing_ListingTerms_PaymentTerms? PaymentTerms { get; }
 
@@ -8234,7 +8236,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
         public bool? FreeShippingAvailable { get; }
 
         /// <summary>
-        /// This field can be included and set to `true` if the seller wishes to use eBay's Global Shipping Program (GSP) to ship items internationally. With GSP, the seller ships the item to eBay's shipping partner, and that shipping partner handles all logistics of the international shipping leg. GSP is only available for listings on the eBay UK marketplace. eBay US has a similar program called eBay International Shipping, but there is currently no boolean field associated with this feature.
+        /// This field is deprecated along with eBay's Global Shipping Program (GSP) and should not be used. The eBay International Shipping (eIS) program has replaced GSP as eBay's intermediated international shipping program. eIS is an account-level setting that is available to eligible sellers on the eBay US, UK, Germany, and Canada marketplaces. If the seller's account is opted into this feature, no boolean flag needs to be set in the listing or in the shipping business policy. eIS will automatically be a shipping option if that seller ships internationally.
         /// </summary>
         public bool? GlobalShippingSupported { get; }
 
@@ -8418,9 +8420,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
         public string __typename { get; }
 
         /// <summary>
-        /// This field is set to `true` if the seller requires immediate payment for fixed price listings and auction listings where the 'Buy it Now' option is used.
-        ///
-        /// **Default**: false
+        /// **Deprecated**: Immediate payment is no longer a seller setting, but is determined by eBay based on listing type and purchase scenario. The value in this field should not be considered and is subject to removal at a later date.
         /// </summary>
         public bool? ImmediatePay { get; }
 
@@ -9085,7 +9085,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
         public IRelistListing_RelistListing_Listing_ListingTerms_FulfillmentTerms_1? FulfillmentTerms { get; }
 
         /// <summary>
-        /// This object provides various payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information.
+        /// This object provides various payment terms and information for the listing, including offline payment methods and motor vehicle deposit information.
         /// </summary>
         public IRelistListing_RelistListing_Listing_ListingTerms_PaymentTerms_1? PaymentTerms { get; }
 

@@ -29,7 +29,7 @@ namespace EBay.ListingManagement.Generated.Inventory.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The unique identifier of the eBay listing to migrate to the new Inventory model. In the Trading API, this field is known as the &lt;strong&gt;ItemID&lt;/strong&gt;.&lt;br&gt;&lt;br&gt;Up to five unique eBay listings may be specified here in separate &lt;strong&gt;listingId&lt;/strong&gt; fields. The seller should make sure that each of these listings meet the requirements that are stated at the top of this Call Reference page.</summary>
+        /// <summary>The unique identifier of the eBay listing to migrate to the new Inventory model. In the Trading API, this field is known as the &lt;strong&gt;ItemID&lt;/strong&gt;.&lt;br&gt;&lt;br&gt;Up to five unique eBay listings may be specified here in separate &lt;strong&gt;listingId&lt;/strong&gt; fields. The seller should make sure that each of these listings meets the requirements that are stated at the top of this Call Reference page.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ListingId { get; set; }

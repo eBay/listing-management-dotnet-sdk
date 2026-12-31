@@ -29,7 +29,7 @@ namespace EBay.ListingManagement.Generated.Inventory.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The details of each offer that is being created is passed in under this container. Up to 25 offers can be created with one &lt;strong&gt;bulkCreateOffer&lt;/strong&gt; call.</summary>
+        /// <summary>The details of each offer that is being created are passed in under this container. Up to 25 offers can be created with one &lt;strong&gt;bulkCreateOffer&lt;/strong&gt; call.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::EBay.ListingManagement.Generated.Inventory.Models.EbayOfferDetailsWithKeys>? Requests { get; set; }

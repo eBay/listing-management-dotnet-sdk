@@ -27,6 +27,8 @@ namespace EBay.ListingManagement.Generated.GraphQL
     {
         /// <summary>
         /// This query can be used by a seller to retrieve the details of a listing specified by its **listingId** value. The user using the query **must** be the seller associated with the listing.
+        ///
+        /// **Note**: Only one listing ID may be provided per **sellerListings** call. If more than one listing ID is submitted, a **ListingIdsMaxLimitError** (`LSTNG_LISTING_IDS_TOO_MANY`) is returned. To retrieve multiple listings, use the **sellerListingSearch** query or make multiple **sellerListings** calls.
         /// </summary>
         public ISellerListings_SellerListings? SellerListings { get; }
     }
@@ -43,6 +45,8 @@ namespace EBay.ListingManagement.Generated.GraphQL
 
         /// <summary>
         /// This query can be used by a seller to retrieve the details of a listing specified by its **listingId** value. The user using the query **must** be the seller associated with the listing.
+        ///
+        /// **Note**: Only one listing ID may be provided per **sellerListings** call. If more than one listing ID is submitted, a **ListingIdsMaxLimitError** (`LSTNG_LISTING_IDS_TOO_MANY`) is returned. To retrieve multiple listings, use the **sellerListingSearch** query or make multiple **sellerListings** calls.
         /// </summary>
         public ISellerListings_SellerListings? SellerListings { get; }
 
@@ -109,12 +113,12 @@ namespace EBay.ListingManagement.Generated.GraphQL
     }
 
     /// <summary>
-    /// This error type is returned when the number of listing IDs provided for the **sellerListings** query exceeds the maximum allowed limit.
+    /// This error type is returned when more than one listing ID is provided in the **listings** array of the **sellerListings** query. Only one listing ID is allowed per call (**maxAllowed** = 1). The request is rejected before any listing lookup, so no **ListingsSuccess** payload is returned. The error code returned is `LSTNG_LISTING_IDS_TOO_MANY`. To resolve, submit one listing ID per call, or use the **sellerListingSearch** query to retrieve multiple listings.
     /// </summary>
     public partial interface ISellerListings_SellerListings_ListingIdsMaxLimitError : ISellerListings_SellerListings
     {
         /// <summary>
-        /// Technical description of the error for developers and debugging purposes.
+        /// The unique identifier of the error. For this error type, the value is `LSTNG_LISTING_IDS_TOO_MANY`.
         /// </summary>
         public string ErrorCode { get; }
         /// <summary>
@@ -433,7 +437,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
         /// </summary>
         public bool? InStorePickupSupported { get; }
         /// <summary>
-        /// This field can be included and set to `true` if the seller wishes to use eBay's Global Shipping Program (GSP) to ship items internationally. With GSP, the seller ships the item to eBay's shipping partner, and that shipping partner handles all logistics of the international shipping leg. GSP is only available for listings on the eBay UK marketplace. eBay US has a similar program called eBay International Shipping, but there is currently no boolean field associated with this feature.
+        /// This field is deprecated along with eBay's Global Shipping Program (GSP) and should not be used. The eBay International Shipping (eIS) program has replaced GSP as eBay's intermediated international shipping program. eIS is an account-level setting that is available to eligible sellers on the eBay US, UK, Germany, and Canada marketplaces. If the seller's account is opted into this feature, no boolean flag needs to be set in the listing or in the shipping business policy. eIS will automatically be a shipping option if that seller ships internationally.
         /// </summary>
         public bool? GlobalShippingSupported { get; }
         /// <summary>
@@ -621,9 +625,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
         /// </summary>
         public ISellerListings_SellerListings_Listings_Listing_ListingTerms_ListingPaymentTerms_BusinessPolicy? BusinessPolicy { get; }
         /// <summary>
-        /// This field is set to `true` if the seller requires immediate payment for fixed price listings and auction listings where the 'Buy it Now' option is used.
-        ///
-        /// **Default**: false
+        /// **Deprecated**: Immediate payment is no longer a seller setting, but is determined by eBay based on listing type and purchase scenario. The value in this field should not be considered and is subject to removal at a later date.
         /// </summary>
         public bool? ImmediatePay { get; }
         /// <summary>
@@ -898,7 +900,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
         /// </summary>
         public ISellerListings_SellerListings_Listings_Listing_ListingTerms_ListingReturnTerms? ListingReturnTerms { get; }
         /// <summary>
-        /// This object provides payment terms for a listing, including immediate payment requirement, accepted offline payment methods, and motor vehicle deposit details.
+        /// This object provides payment terms for a listing, including accepted offline payment methods and motor vehicle deposit details.
         /// </summary>
         public ISellerListings_SellerListings_Listings_Listing_ListingTerms_ListingPaymentTerms? ListingPaymentTerms { get; }
         /// <summary>
@@ -1011,7 +1013,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
     }
 
     /// <summary>
-    /// This error type is returned when the number of listing IDs provided for the **sellerListings** query exceeds the maximum allowed limit.
+    /// This error type is returned when more than one listing ID is provided in the **listings** array of the **sellerListings** query. Only one listing ID is allowed per call (**maxAllowed** = 1). The request is rejected before any listing lookup, so no **ListingsSuccess** payload is returned. The error code returned is `LSTNG_LISTING_IDS_TOO_MANY`. To resolve, submit one listing ID per call, or use the **sellerListingSearch** query to retrieve multiple listings.
     /// </summary>
     public partial class SellerListings_SellerListings_ListingIdsMaxLimitError : global::System.IEquatable<SellerListings_SellerListings_ListingIdsMaxLimitError>, ISellerListings_SellerListings_ListingIdsMaxLimitError
     {
@@ -1026,7 +1028,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
         public string __typename { get; }
 
         /// <summary>
-        /// Technical description of the error for developers and debugging purposes.
+        /// The unique identifier of the error. For this error type, the value is `LSTNG_LISTING_IDS_TOO_MANY`.
         /// </summary>
         public string ErrorCode { get; }
 
@@ -2113,7 +2115,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
         public bool? InStorePickupSupported { get; }
 
         /// <summary>
-        /// This field can be included and set to `true` if the seller wishes to use eBay's Global Shipping Program (GSP) to ship items internationally. With GSP, the seller ships the item to eBay's shipping partner, and that shipping partner handles all logistics of the international shipping leg. GSP is only available for listings on the eBay UK marketplace. eBay US has a similar program called eBay International Shipping, but there is currently no boolean field associated with this feature.
+        /// This field is deprecated along with eBay's Global Shipping Program (GSP) and should not be used. The eBay International Shipping (eIS) program has replaced GSP as eBay's intermediated international shipping program. eIS is an account-level setting that is available to eligible sellers on the eBay US, UK, Germany, and Canada marketplaces. If the seller's account is opted into this feature, no boolean flag needs to be set in the listing or in the shipping business policy. eIS will automatically be a shipping option if that seller ships internationally.
         /// </summary>
         public bool? GlobalShippingSupported { get; }
 
@@ -2723,9 +2725,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
         public ISellerListings_SellerListings_Listings_Listing_ListingTerms_ListingPaymentTerms_BusinessPolicy? BusinessPolicy { get; }
 
         /// <summary>
-        /// This field is set to `true` if the seller requires immediate payment for fixed price listings and auction listings where the 'Buy it Now' option is used.
-        ///
-        /// **Default**: false
+        /// **Deprecated**: Immediate payment is no longer a seller setting, but is determined by eBay based on listing type and purchase scenario. The value in this field should not be considered and is subject to removal at a later date.
         /// </summary>
         public bool? ImmediatePay { get; }
 
@@ -3584,7 +3584,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
         public ISellerListings_SellerListings_Listings_Listing_ListingTerms_ListingReturnTerms? ListingReturnTerms { get; }
 
         /// <summary>
-        /// This object provides payment terms for a listing, including immediate payment requirement, accepted offline payment methods, and motor vehicle deposit details.
+        /// This object provides payment terms for a listing, including accepted offline payment methods and motor vehicle deposit details.
         /// </summary>
         public ISellerListings_SellerListings_Listings_Listing_ListingTerms_ListingPaymentTerms? ListingPaymentTerms { get; }
 

@@ -30,7 +30,7 @@ namespace EBay.ListingManagement.Generated.Inventory.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Identifies the type of erro.</summary>
+        /// <summary>Identifies the type of error.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Category { get; set; }
@@ -82,7 +82,7 @@ namespace EBay.ListingManagement.Generated.Inventory.Models
 #else
         public List<string> OutputRefIds { get; set; }
 #endif
-        /// <summary>An array of name/value pairs that describe details the error condition. These are useful when multiple errors are returned.</summary>
+        /// <summary>An array of name/value pairs that describe details of the error condition. These are useful when multiple errors are returned.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::EBay.ListingManagement.Generated.Inventory.Models.ErrorParameter>? Parameters { get; set; }

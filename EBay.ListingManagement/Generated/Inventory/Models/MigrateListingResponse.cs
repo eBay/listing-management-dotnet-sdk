@@ -45,7 +45,7 @@ namespace EBay.ListingManagement.Generated.Inventory.Models
 #else
         public string InventoryItemGroupKey { get; set; }
 #endif
-        /// <summary>This container exists of an array of SKU values and offer IDs. For single-variation listings, this will only be one SKU value and one offer ID (if listing was successfully migrated), but multiple SKU values and offer IDs will be returned for multiple-variation listings.</summary>
+        /// <summary>This container consists of an array of SKU values and offer IDs. For single-variation listings, this will only be one SKU value and one offer ID (if listing was successfully migrated), but multiple SKU values and offer IDs will be returned for multiple-variation listings.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::EBay.ListingManagement.Generated.Inventory.Models.InventoryItemListing>? InventoryItems { get; set; }
@@ -61,9 +61,9 @@ namespace EBay.ListingManagement.Generated.Inventory.Models
 #else
         public string ListingId { get; set; }
 #endif
-        /// <summary>This is the unique identifier of the eBay Marketplace where the listing resides. The value fo the eBay US site will be &lt;code&gt;EBAY_US&lt;/code&gt;.</summary>
+        /// <summary>This is the unique identifier of the eBay Marketplace where the listing resides. The value for the eBay US site will be &lt;code&gt;EBAY_US&lt;/code&gt;.</summary>
         public global::EBay.ListingManagement.Generated.Inventory.Models.MarketplaceEnum? MarketplaceId { get; set; }
-        /// <summary>This field is returned for each listing that the seller attempted to migrate. See the &lt;strong&gt;HTTP status codes&lt;/strong&gt; table to see which each status code indicates.</summary>
+        /// <summary>This field is returned for each listing that the seller attempted to migrate. See the &lt;strong&gt;HTTP status codes&lt;/strong&gt; table to see what each status code indicates.</summary>
         public int? StatusCode { get; set; }
         /// <summary>If one or more warnings occur with the attempt to migrate the listing, this container will be returned with detailed information on each warning. It is possible that a listing can be successfully migrated even if a warning occurs.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

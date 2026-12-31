@@ -82,7 +82,7 @@ namespace EBay.ListingManagement.Generated.Stores.Models
 #else
         public List<string> OutputRefIds { get; set; }
 #endif
-        /// <summary>An array of name/value pairs that describe details the error condition. These are useful when multiple errors are returned.</summary>
+        /// <summary>An array of name/value pairs that describe details of the error condition. These are useful when multiple errors are returned.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::EBay.ListingManagement.Generated.Stores.Models.ErrorParameter>? Parameters { get; set; }

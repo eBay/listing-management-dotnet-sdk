@@ -41,7 +41,7 @@ namespace EBay.ListingManagement.Generated.Inventory.Models
         public global::EBay.ListingManagement.Generated.Inventory.Models.PackageTypeEnum? PackageType { get; set; }
         /// <summary>A value of &lt;code&gt;true&lt;/code&gt; indicates that the package is irregular and cannot go through the stamping machine at the shipping service office. This field applies to calculated shipping only. Irregular packages require special or fragile handling.</summary>
         public bool? ShippingIrregular { get; set; }
-        /// <summary>This container is used to specify the weight of the shipping package that will be used to ship the inventory item. The weight of a shipping package are needed when calculated shipping is used, or if flat-rate shipping rates are used, but with a weight surcharge.&lt;br&gt;&lt;br&gt;This field will be returned if package weight is set for the inventory item.</summary>
+        /// <summary>This container is used to specify the weight of the shipping package that will be used to ship the inventory item. The weight of a shipping package is needed when calculated shipping is used, or if flat-rate shipping rates are used, but with a weight surcharge.&lt;br&gt;&lt;br&gt;This field will be returned if package weight is set for the inventory item.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::EBay.ListingManagement.Generated.Inventory.Models.Weight? Weight { get; set; }

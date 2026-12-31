@@ -53,7 +53,7 @@ namespace EBay.ListingManagement.Generated.Inventory.Models
 #else
         public string City { get; set; }
 #endif
-        /// <summary>The country in which the address resides, represented as two-letter &lt;a href=&quot;https://www.iso.org/iso-3166-country-codes.html &quot; title=&quot;https://www.iso.org &quot; target=&quot;_blank&quot;&gt;ISO 3166&lt;/a&gt; country code. For example, &lt;code&gt;US&lt;/code&gt; represents the United States, and &lt;code&gt;DE&lt;/code&gt; represents Germany.</summary>
+        /// <summary>The country in which the address resides, represented as a two-letter &lt;a href=&quot;https://www.iso.org/iso-3166-country-codes.html &quot; title=&quot;https://www.iso.org &quot; target=&quot;_blank&quot;&gt;ISO 3166&lt;/a&gt; country code. For example, &lt;code&gt;US&lt;/code&gt; represents the United States, and &lt;code&gt;DE&lt;/code&gt; represents Germany.</summary>
         public global::EBay.ListingManagement.Generated.Inventory.Models.CountryCodeEnum? Country { get; set; }
         /// <summary>The county in which the address resides.&lt;br&gt;&lt;br&gt;This field is returned if defined for an inventory location.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -63,7 +63,7 @@ namespace EBay.ListingManagement.Generated.Inventory.Models
 #else
         public string County { get; set; }
 #endif
-        /// <summary>The postal/zip code of the address. eBay also uses postal codes (origin and destination) to estimate shipping costs when the seller uses calculated shipping. This field is required for fulfillment center locations. &lt;br&gt;&lt;br&gt;For warehouse locations, this field is conditionally required if a &lt;strong&gt;city&lt;/strong&gt; and &lt;strong&gt;stateOrProvince&lt;/strong&gt; pair is not provided.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt; &lt;strong&gt;Note:&lt;/strong&gt; For warehouse locations, &lt;strong&gt;city&lt;/strong&gt; and &lt;strong&gt;stateOrProvince&lt;/strong&gt; pair can be used instead of a &lt;strong&gt;postalCode&lt;/strong&gt; value, and then the postal code is just derived from the city and state/province.&lt;/span&gt;&lt;br&gt;This field is returned if defined for an inventory location. &lt;br&gt;&lt;br&gt;&lt;b&gt;Maximum length&lt;/b&gt;: 16</summary>
+        /// <summary>The postal/zip code of the address. eBay also uses postal codes (origin and destination) to estimate shipping costs when the seller uses calculated shipping. This field is required for fulfillment center locations. &lt;br&gt;&lt;br&gt;For warehouse locations, this field is conditionally required if a &lt;strong&gt;city&lt;/strong&gt; and &lt;strong&gt;stateOrProvince&lt;/strong&gt; pair is not provided.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt; &lt;strong&gt;Note:&lt;/strong&gt; For warehouse locations, the &lt;strong&gt;city&lt;/strong&gt; and &lt;strong&gt;stateOrProvince&lt;/strong&gt; pair can be used instead of a &lt;strong&gt;postalCode&lt;/strong&gt; value, and then the postal code is just derived from the city and state/province.&lt;/span&gt;&lt;br&gt;This field is returned if defined for an inventory location. &lt;br&gt;&lt;br&gt;&lt;b&gt;Maximum length&lt;/b&gt;: 16</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PostalCode { get; set; }

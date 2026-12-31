@@ -29,7 +29,7 @@ namespace EBay.ListingManagement.Generated.Inventory.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>This is the base container of the &lt;strong&gt;bulkGetInventoryItem&lt;/strong&gt; response. The results of each attempted inventory item retrieval is captured under this container.</summary>
+        /// <summary>This is the base container of the &lt;strong&gt;bulkGetInventoryItem&lt;/strong&gt; response. The results of each attempted inventory item retrieval are captured under this container.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::EBay.ListingManagement.Generated.Inventory.Models.GetInventoryItemResponse>? Responses { get; set; }

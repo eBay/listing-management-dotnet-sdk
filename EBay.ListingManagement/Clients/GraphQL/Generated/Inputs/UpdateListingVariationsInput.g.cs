@@ -27,6 +27,8 @@ namespace EBay.ListingManagement.Generated.GraphQL
     {
         private UpdateListingVariationImagesVaryByTraitInput? _value_imagesVaryByTrait;
         private bool _set_imagesVaryByTrait;
+        private global::System.Collections.Generic.IReadOnlyList<UpdateListingVariationTraitRenameInput>? _value_variationTraitRenames;
+        private bool _set_variationTraitRenames;
         private global::System.Collections.Generic.IReadOnlyList<NameValuesPairInput>? _value_variationTraits;
         private bool _set_variationTraits;
 
@@ -40,6 +42,23 @@ namespace EBay.ListingManagement.Generated.GraphQL
             {
                 _set_imagesVaryByTrait = true;
                 _value_imagesVaryByTrait = value;
+            }
+        }
+
+        /// <summary>
+        /// This array is used to rename existing variation traits (such as `Size`) in place, without having to delete and recreate the variations or resend the full set of variation traits and values. Each array member identifies an existing trait through the **name** field and provides the new trait name through the **newName** field. For example, a trait named `Size` can be renamed to `EU Size`.
+        ///
+        /// **Note**: This field cannot be used in the same request as `variationTraits`.
+        ///
+        /// **Maximum number of trait renames**: 5
+        /// </summary>
+        public global::System.Collections.Generic.IReadOnlyList<UpdateListingVariationTraitRenameInput>? VariationTraitRenames
+        {
+            get => _value_variationTraitRenames;
+            set
+            {
+                _set_variationTraitRenames = true;
+                _value_variationTraitRenames = value;
             }
         }
 
@@ -81,6 +100,32 @@ namespace EBay.ListingManagement.Generated.GraphQL
                         throw new global::System.ArgumentNullException("ImagesVaryByTrait");
                     }
                     _value_imagesVaryByTrait.WriteJson(writer);
+                }
+            }
+
+            if (_set_variationTraitRenames)
+            {
+                writer.WritePropertyName("variationTraitRenames");
+                if (_value_variationTraitRenames is null)
+                {
+                    writer.WriteNullValue();
+                }
+                else
+                {
+                    if (_value_variationTraitRenames is null)
+                    {
+                        throw new global::System.ArgumentNullException("VariationTraitRenames");
+                    }
+                    writer.WriteStartArray();
+                    foreach (var item0 in _value_variationTraitRenames)
+                    {
+                        if (item0 is null)
+                        {
+                            throw new global::System.ArgumentNullException("VariationTraitRenames");
+                        }
+                        item0.WriteJson(writer);
+                    }
+                    writer.WriteEndArray();
                 }
             }
 
@@ -130,6 +175,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
             }
 
             return global::System.Object.Equals(ImagesVaryByTrait, other.ImagesVaryByTrait)
+                && GraphQLJson.SequenceEqual(VariationTraitRenames, other.VariationTraitRenames)
                 && GraphQLJson.SequenceEqual(VariationTraits, other.VariationTraits);
         }
 
@@ -162,6 +208,7 @@ namespace EBay.ListingManagement.Generated.GraphQL
                 {
                     hash ^= 397 * ImagesVaryByTrait.GetHashCode();
                 }
+                hash ^= 397 * GraphQLJson.SequenceHash(VariationTraitRenames);
                 hash ^= 397 * GraphQLJson.SequenceHash(VariationTraits);
                 return hash;
             }
